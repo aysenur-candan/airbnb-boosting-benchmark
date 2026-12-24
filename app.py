@@ -2,13 +2,15 @@
 
 from __future__ import annotations
 
+import json
+
 import numpy as np
 import pandas as pd
 import plotly.express as px
 import plotly.graph_objects as go
 import streamlit as st
 
-from src.features import RAW_DATA_PATH, load_raw_data
+from src.features import ARTIFACTS_DIR, RAW_DATA_PATH, load_raw_data
 from src.predict import load_target_bundle, load_ui_metadata, predict_single_listing
 
 st.set_page_config(
@@ -592,20 +594,144 @@ def render_eda_tab(meta: dict) -> None:
     st.plotly_chart(fig_map, width="stretch")
 
 
+@st.cache_data(show_spinner=False)
+def get_rubric_benchmark() -> dict | None:
+    path = ARTIFACTS_DIR / "rubric_benchmark.json"
+    if not path.exists():
+        return None
+    with open(path, "r", encoding="utf-8") as f:
+        return json.load(f)
+
+
+def render_multifamily_tab() -> None:
+    rubric = get_rubric_benchmark()
+    if not rubric:
+        st.warning("Çoklu algoritma kıyaslama sonuçları bulunamadı (`python -m src.rubric_experiment`).")
+        return
+
+    st.subheader("Farklı Algoritma Aileleri (5-Fold CV) ve Hata Analizi")
+    st.caption(
+        f"Sıfır veri sızıntısı (zero-leakage) · **{rubric['cv_folds']}-Katlı Çapraz Doğrulama** (yalnızca eğitim kümesinde) · "
+        f"Eğitim: **{rubric['n_train']:,}** · Test: **{rubric['n_test']:,}** · `RANDOM_STATE = {rubric['random_state']}`"
+    )
+
+    res_df = pd.DataFrame(rubric["results"])
+    base_rmse = float(res_df[res_df["model"].str.contains("Baseline")]["rmse"].iloc[0])
+    best_rmse = float(res_df["rmse"].min())
+    best_r2 = float(res_df["r2"].max())
+    drop_pct = ((base_rmse - best_rmse) / base_rmse) * 100.0
+
+    m1, m2, m3, m4 = st.columns(4)
+    m1.metric("Referans (Baseline) RMSE", f"${base_rmse:.2f}")
+    m2.metric("En İyi Test RMSE", f"${best_rmse:.2f}", delta=f"-{drop_pct:.1f}% Baseline'a göre")
+    m3.metric("En Yüksek Test R²", f"{best_r2:.4f}")
+    m4.metric("Karşılaştırılan Aile", "5 Aile + Baseline")
+
+    st.dataframe(
+        res_df.rename(
+            columns={
+                "model": "Model",
+                "family": "Algoritma Ailesi",
+                "cv_rmsle_mean": "5-Fold CV RMSLE",
+                "cv_rmsle_std": "CV Std",
+                "train_time_sec": "Eğitim (sn)",
+                "rmse": "Test RMSE ($)",
+                "mae": "Test MAE ($)",
+                "r2": "Test R²",
+                "rmsle": "Test RMSLE",
+                "mape": "MAPE (%)",
+            }
+        ),
+        width="stretch",
+        hide_index=True,
+    )
+
+    c1, c2 = st.columns(2, gap="medium")
+    with c1:
+        fig_rmse = px.bar(
+            res_df.sort_values("rmse"),
+            x="rmse",
+            y="model",
+            color="family",
+            orientation="h",
+            text_auto=".2f",
+            title="Algoritma Ailelerine Göre Test RMSE ($) — Düşük Daha İyi",
+        )
+        fig_rmse.update_layout(height=380, margin=dict(t=45, b=20))
+        st.plotly_chart(fig_rmse, width="stretch")
+
+    with c2:
+        fig_r2 = px.bar(
+            res_df.sort_values("r2"),
+            x="r2",
+            y="model",
+            color="family",
+            orientation="h",
+            text_auto=".4f",
+            title="Algoritma Ailelerine Göre Test R² — Yüksek Daha İyi",
+        )
+        fig_r2.update_layout(height=380, margin=dict(t=45, b=20))
+        st.plotly_chart(fig_r2, width="stretch")
+
+    st.divider()
+    st.markdown("### Hata Analizi (Test Seti — Boosting Ensemble)")
+    bucket_df = pd.DataFrame(rubric["error_analysis"]["by_bucket"])
+    e1, e2 = st.columns([1.0, 1.1], gap="medium")
+    with e1:
+        fig_b = px.bar(
+            bucket_df,
+            x="price_bucket",
+            y="mae",
+            text_auto=".1f",
+            color="mae",
+            color_continuous_scale="Reds",
+            title="Fiyat Segmentine Göre Ortalama Mutlak Hata (MAE $)",
+        )
+        fig_b.update_layout(height=340, margin=dict(t=45, b=20), showlegend=False)
+        st.plotly_chart(fig_b, width="stretch")
+
+    with e2:
+        st.markdown("**En Yüksek Hatalı Örnek İlanlar (Eksik & Fazla Tahmin)**")
+        worst_u = pd.DataFrame(rubric["error_analysis"]["worst_underpredicted"][:3])
+        worst_u.insert(0, "Tür", "Eksik Tahmin")
+        worst_o = pd.DataFrame(rubric["error_analysis"]["worst_overpredicted"][:3])
+        worst_o.insert(0, "Tür", "Fazla Tahmin")
+        worst_all = pd.concat([worst_u, worst_o], ignore_index=True)[
+            ["Tür", "name", "neighbourhood", "room_type", "price", "predicted", "error"]
+        ].rename(
+            columns={
+                "name": "İlan Başlığı",
+                "neighbourhood": "Mahalle",
+                "room_type": "Oda Tipi",
+                "price": "Gerçek ($)",
+                "predicted": "Tahmin ($)",
+                "error": "Fark ($)",
+            }
+        )
+        st.dataframe(worst_all, width="stretch", hide_index=True)
+
+
 def main() -> None:
     meta = load_ui_metadata()
     target = render_sidebar(meta)
     bundle = load_target_bundle(target)
 
-    st.title("NYC Airbnb Fiyat & Müsaitlik Tahmini — Boosting Kıyaslama")
-    tab_pred, tab_bench, tab_eda = st.tabs(
-        ["🔮 Canlı Tahmin", "📊 Model Kıyaslama (Benchmark)", "🗺️ Veri Seti & Keşif (EDA)"]
+    st.title("NYC Airbnb Fiyat & Müsaitlik Tahmini — Model Kıyaslama")
+    tab_pred, tab_bench, tab_multi, tab_eda = st.tabs(
+        [
+            "🔮 Canlı Tahmin",
+            "📊 Boosting Kıyaslama",
+            "🔬 Çoklu Aile (5-Fold CV) & Hata Analizi",
+            "🗺️ Veri Seti & Keşif (EDA)",
+        ]
     )
 
     with tab_pred:
         render_predictor_tab(target, meta, bundle)
     with tab_bench:
         render_benchmark_tab(target, bundle)
+    with tab_multi:
+        render_multifamily_tab()
     with tab_eda:
         render_eda_tab(meta)
 

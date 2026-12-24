@@ -1,0 +1,508 @@
+{
+  "target": "price",
+  "n_rows_total": 48645,
+  "n_train": 38916,
+  "n_test": 9729,
+  "feature_names": [
+    "neighbourhood_group",
+    "neighbourhood",
+    "room_type",
+    "latitude",
+    "longitude",
+    "minimum_nights",
+    "number_of_reviews",
+    "reviews_per_month",
+    "days_since_last_review",
+    "calculated_host_listings_count",
+    "dist_midtown_km",
+    "dist_downtown_km",
+    "dist_jfk_km",
+    "name_len",
+    "name_word_count",
+    "availability_365"
+  ],
+  "categories_map": {
+    "neighbourhood_group": [
+      "Bronx",
+      "Brooklyn",
+      "Manhattan",
+      "Queens",
+      "Staten Island"
+    ],
+    "neighbourhood": [
+      "Allerton",
+      "Arden Heights",
+      "Arrochar",
+      "Arverne",
+      "Astoria",
+      "Bath Beach",
+      "Battery Park City",
+      "Bay Ridge",
+      "Bay Terrace",
+      "Bay Terrace, Staten Island",
+      "Baychester",
+      "Bayside",
+      "Bayswater",
+      "Bedford-Stuyvesant",
+      "Belle Harbor",
+      "Bellerose",
+      "Belmont",
+      "Bensonhurst",
+      "Bergen Beach",
+      "Boerum Hill",
+      "Borough Park",
+      "Breezy Point",
+      "Briarwood",
+      "Brighton Beach",
+      "Bronxdale",
+      "Brooklyn Heights",
+      "Brownsville",
+      "Bull's Head",
+      "Bushwick",
+      "Cambria Heights",
+      "Canarsie",
+      "Carroll Gardens",
+      "Castle Hill",
+      "Castleton Corners",
+      "Chelsea",
+      "Chinatown",
+      "City Island",
+      "Civic Center",
+      "Claremont Village",
+      "Clason Point",
+      "Clifton",
+      "Clinton Hill",
+      "Co-op City",
+      "Cobble Hill",
+      "College Point",
+      "Columbia St",
+      "Concord",
+      "Concourse",
+      "Concourse Village",
+      "Coney Island",
+      "Corona",
+      "Crown Heights",
+      "Cypress Hills",
+      "DUMBO",
+      "Ditmars Steinway",
+      "Dongan Hills",
+      "Douglaston",
+      "Downtown Brooklyn",
+      "Dyker Heights",
+      "East Elmhurst",
+      "East Flatbush",
+      "East Harlem",
+      "East Morrisania",
+      "East New York",
+      "East Village",
+      "Eastchester",
+      "Edenwald",
+      "Edgemere",
+      "Elmhurst",
+      "Eltingville",
+      "Emerson Hill",
+      "Far Rockaway",
+      "Fieldston",
+      "Financial District",
+      "Flatbush",
+      "Flatiron District",
+      "Flatlands",
+      "Flushing",
+      "Fordham",
+      "Forest Hills",
+      "Fort Greene",
+      "Fort Hamilton",
+      "Fort Wadsworth",
+      "Fresh Meadows",
+      "Glendale",
+      "Gowanus",
+      "Gramercy",
+      "Graniteville",
+      "Grant City",
+      "Gravesend",
+      "Great Kills",
+      "Greenpoint",
+      "Greenwich Village",
+      "Grymes Hill",
+      "Harlem",
+      "Hell's Kitchen",
+      "Highbridge",
+      "Hollis",
+      "Holliswood",
+      "Howard Beach",
+      "Howland Hook",
+      "Hunts Point",
+      "Inwood",
+      "Jackson Heights",
+      "Jamaica",
+      "Jamaica Estates",
+      "Jamaica Hills",
+      "Kensington",
+      "Kew Gardens",
+      "Kew Gardens Hills",
+      "Kingsbridge",
+      "Kips Bay",
+      "Laurelton",
+      "Lighthouse Hill",
+      "Little Italy",
+      "Little Neck",
+      "Long Island City",
+      "Longwood",
+      "Lower East Side",
+      "Manhattan Beach",
+      "Marble Hill",
+      "Mariners Harbor",
+      "Maspeth",
+      "Melrose",
+      "Middle Village",
+      "Midland Beach",
+      "Midtown",
+      "Midwood",
+      "Mill Basin",
+      "Morningside Heights",
+      "Morris Heights",
+      "Morris Park",
+      "Morrisania",
+      "Mott Haven",
+      "Mount Eden",
+      "Mount Hope",
+      "Murray Hill",
+      "Navy Yard",
+      "Neponsit",
+      "New Brighton",
+      "New Dorp",
+      "New Dorp Beach",
+      "New Springville",
+      "NoHo",
+      "Nolita",
+      "North Riverdale",
+      "Norwood",
+      "Oakwood",
+      "Olinville",
+      "Ozone Park",
+      "Park Slope",
+      "Parkchester",
+      "Pelham Bay",
+      "Pelham Gardens",
+      "Port Morris",
+      "Port Richmond",
+      "Prince's Bay",
+      "Prospect Heights",
+      "Prospect-Lefferts Gardens",
+      "Queens Village",
+      "Randall Manor",
+      "Red Hook",
+      "Rego Park",
+      "Richmond Hill",
+      "Richmondtown",
+      "Ridgewood",
+      "Riverdale",
+      "Rockaway Beach",
+      "Roosevelt Island",
+      "Rosebank",
+      "Rosedale",
+      "Rossville",
+      "Schuylerville",
+      "Sea Gate",
+      "Sheepshead Bay",
+      "Shore Acres",
+      "Silver Lake",
+      "SoHo",
+      "Soundview",
+      "South Beach",
+      "South Ozone Park",
+      "South Slope",
+      "Springfield Gardens",
+      "Spuyten Duyvil",
+      "St. Albans",
+      "St. George",
+      "Stapleton",
+      "Stuyvesant Town",
+      "Sunnyside",
+      "Sunset Park",
+      "Theater District",
+      "Throgs Neck",
+      "Todt Hill",
+      "Tompkinsville",
+      "Tottenville",
+      "Tremont",
+      "Tribeca",
+      "Two Bridges",
+      "Unionport",
+      "University Heights",
+      "Upper East Side",
+      "Upper West Side",
+      "Van Nest",
+      "Vinegar Hill",
+      "Wakefield",
+      "Washington Heights",
+      "West Brighton",
+      "West Farms",
+      "West Village",
+      "Westchester Square",
+      "Westerleigh",
+      "Whitestone",
+      "Williamsbridge",
+      "Williamsburg",
+      "Willowbrook",
+      "Windsor Terrace",
+      "Woodhaven",
+      "Woodlawn",
+      "Woodside"
+    ],
+    "room_type": [
+      "Entire home/apt",
+      "Private room",
+      "Shared room"
+    ]
+  },
+  "results": [
+    {
+      "model": "XGBoost",
+      "train_time_sec": 88.08,
+      "predict_time_ms": 165.78,
+      "rmse": 87.538,
+      "mae": 45.6964,
+      "r2": 0.4377,
+      "rmsle": 0.3993,
+      "mape": 30.6175
+    },
+    {
+      "model": "CatBoost",
+      "train_time_sec": 19.466,
+      "predict_time_ms": 23.45,
+      "rmse": 87.3839,
+      "mae": 45.2557,
+      "r2": 0.4397,
+      "rmsle": 0.3934,
+      "mape": 29.9506
+    },
+    {
+      "model": "LightGBM",
+      "train_time_sec": 12.497,
+      "predict_time_ms": 165.81,
+      "rmse": 87.1584,
+      "mae": 45.4394,
+      "r2": 0.4426,
+      "rmsle": 0.3949,
+      "mape": 30.199
+    }
+  ],
+  "ensemble_metrics": {
+    "rmse": 86.8464,
+    "mae": 45.0205,
+    "r2": 0.4466,
+    "rmsle": 0.3915,
+    "mape": 29.9082
+  },
+  "feature_importances": {
+    "XGBoost": [
+      {
+        "feature": "room_type",
+        "importance_pct": 78.75
+      },
+      {
+        "feature": "neighbourhood",
+        "importance_pct": 4.01
+      },
+      {
+        "feature": "calculated_host_listings_count",
+        "importance_pct": 1.85
+      },
+      {
+        "feature": "availability_365",
+        "importance_pct": 1.8
+      },
+      {
+        "feature": "neighbourhood_group",
+        "importance_pct": 1.79
+      },
+      {
+        "feature": "minimum_nights",
+        "importance_pct": 1.77
+      },
+      {
+        "feature": "dist_midtown_km",
+        "importance_pct": 1.7
+      },
+      {
+        "feature": "longitude",
+        "importance_pct": 1.04
+      },
+      {
+        "feature": "number_of_reviews",
+        "importance_pct": 0.98
+      },
+      {
+        "feature": "dist_jfk_km",
+        "importance_pct": 0.98
+      },
+      {
+        "feature": "dist_downtown_km",
+        "importance_pct": 0.96
+      },
+      {
+        "feature": "days_since_last_review",
+        "importance_pct": 0.95
+      },
+      {
+        "feature": "reviews_per_month",
+        "importance_pct": 0.93
+      },
+      {
+        "feature": "latitude",
+        "importance_pct": 0.87
+      },
+      {
+        "feature": "name_len",
+        "importance_pct": 0.87
+      },
+      {
+        "feature": "name_word_count",
+        "importance_pct": 0.73
+      }
+    ],
+    "CatBoost": [
+      {
+        "feature": "room_type",
+        "importance_pct": 43.97
+      },
+      {
+        "feature": "availability_365",
+        "importance_pct": 8.92
+      },
+      {
+        "feature": "dist_midtown_km",
+        "importance_pct": 7.14
+      },
+      {
+        "feature": "minimum_nights",
+        "importance_pct": 6.05
+      },
+      {
+        "feature": "dist_downtown_km",
+        "importance_pct": 4.89
+      },
+      {
+        "feature": "longitude",
+        "importance_pct": 4.79
+      },
+      {
+        "feature": "days_since_last_review",
+        "importance_pct": 3.19
+      },
+      {
+        "feature": "neighbourhood",
+        "importance_pct": 2.98
+      },
+      {
+        "feature": "calculated_host_listings_count",
+        "importance_pct": 2.98
+      },
+      {
+        "feature": "dist_jfk_km",
+        "importance_pct": 2.56
+      },
+      {
+        "feature": "reviews_per_month",
+        "importance_pct": 2.53
+      },
+      {
+        "feature": "latitude",
+        "importance_pct": 2.51
+      },
+      {
+        "feature": "neighbourhood_group",
+        "importance_pct": 2.36
+      },
+      {
+        "feature": "name_len",
+        "importance_pct": 2.2
+      },
+      {
+        "feature": "number_of_reviews",
+        "importance_pct": 2.03
+      },
+      {
+        "feature": "name_word_count",
+        "importance_pct": 0.9
+      }
+    ],
+    "LightGBM": [
+      {
+        "feature": "days_since_last_review",
+        "importance_pct": 10.9
+      },
+      {
+        "feature": "reviews_per_month",
+        "importance_pct": 10.08
+      },
+      {
+        "feature": "availability_365",
+        "importance_pct": 9.71
+      },
+      {
+        "feature": "name_len",
+        "importance_pct": 8.51
+      },
+      {
+        "feature": "neighbourhood",
+        "importance_pct": 8.16
+      },
+      {
+        "feature": "longitude",
+        "importance_pct": 6.86
+      },
+      {
+        "feature": "dist_midtown_km",
+        "importance_pct": 6.64
+      },
+      {
+        "feature": "number_of_reviews",
+        "importance_pct": 6.39
+      },
+      {
+        "feature": "dist_jfk_km",
+        "importance_pct": 6.2
+      },
+      {
+        "feature": "dist_downtown_km",
+        "importance_pct": 5.74
+      },
+      {
+        "feature": "minimum_nights",
+        "importance_pct": 5.72
+      },
+      {
+        "feature": "latitude",
+        "importance_pct": 5.65
+      },
+      {
+        "feature": "name_word_count",
+        "importance_pct": 3.8
+      },
+      {
+        "feature": "calculated_host_listings_count",
+        "importance_pct": 3.61
+      },
+      {
+        "feature": "room_type",
+        "importance_pct": 2.01
+      },
+      {
+        "feature": "neighbourhood_group",
+        "importance_pct": 0.02
+      }
+    ]
+  },
+  "ablation": {
+    "xgboost_median_imputed": {
+      "train_time_sec": 19.248,
+      "rmse": 87.4976,
+      "mae": 45.7882,
+      "r2": 0.4383,
+      "rmsle": 0.4,
+      "mape": 30.7527
+    }
+  }
+}

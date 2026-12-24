@@ -15,3 +15,4 @@ ipykernel>=6.29.0
 kagglehub>=0.3.0
 joblib>=1.4.0
 pyarrow>=17.0.0
+weasyprint>=62.0

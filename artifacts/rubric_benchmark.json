@@ -1,0 +1,414 @@
+{
+  "random_state": 42,
+  "n_rows_raw": 48895,
+  "n_rows_clean": 48645,
+  "n_train": 38916,
+  "n_test": 9729,
+  "cv_folds": 5,
+  "results": [
+    {
+      "model": "Baseline (Dummy)",
+      "family": "Referans (Baseline)",
+      "cv_rmsle_mean": 0.6621,
+      "cv_rmsle_std": 0.0084,
+      "train_time_sec": 0.006,
+      "rmse": 120.7918,
+      "mae": 73.4588,
+      "r2": -0.0706,
+      "rmsle": 0.6607,
+      "mape": 59.3282
+    },
+    {
+      "model": "Ridge (alpha=10.0)",
+      "family": "Doğrusal (Linear)",
+      "cv_rmsle_mean": 0.434,
+      "cv_rmsle_std": 0.0059,
+      "train_time_sec": 1.831,
+      "rmse": 94.7475,
+      "mae": 49.5819,
+      "r2": 0.3413,
+      "rmsle": 0.433,
+      "mape": 33.0023
+    },
+    {
+      "model": "kNN (k=15)",
+      "family": "Mesafe Tabanlı (Instance)",
+      "cv_rmsle_mean": 0.4507,
+      "cv_rmsle_std": 0.0077,
+      "train_time_sec": 0.273,
+      "rmse": 91.8071,
+      "mae": 48.6688,
+      "r2": 0.3816,
+      "rmsle": 0.429,
+      "mape": 33.5257
+    },
+    {
+      "model": "MLP (64,32)",
+      "family": "Yapay Sinir Ağı (Neural)",
+      "cv_rmsle_mean": 0.4205,
+      "cv_rmsle_std": 0.0056,
+      "train_time_sec": 27.089,
+      "rmse": 91.7337,
+      "mae": 48.0222,
+      "r2": 0.3825,
+      "rmsle": 0.4178,
+      "mape": 31.6288
+    },
+    {
+      "model": "Random Forest",
+      "family": "Bagging (Ağaç Topluluğu)",
+      "cv_rmsle_mean": 0.3998,
+      "cv_rmsle_std": 0.0051,
+      "train_time_sec": 13.459,
+      "rmse": 87.9356,
+      "mae": 45.2281,
+      "r2": 0.4326,
+      "rmsle": 0.3952,
+      "mape": 30.0012
+    },
+    {
+      "model": "XGBoost",
+      "family": "Gradient Boosting",
+      "cv_rmsle_mean": 0.4008,
+      "cv_rmsle_std": 0.0057,
+      "train_time_sec": 14.238,
+      "rmse": 87.7683,
+      "mae": 45.5609,
+      "r2": 0.4348,
+      "rmsle": 0.3981,
+      "mape": 30.3954
+    },
+    {
+      "model": "CatBoost",
+      "family": "Gradient Boosting",
+      "cv_rmsle_mean": 0.4,
+      "cv_rmsle_std": 0.006,
+      "train_time_sec": 6.95,
+      "rmse": 88.5318,
+      "mae": 45.7934,
+      "r2": 0.4249,
+      "rmsle": 0.3982,
+      "mape": 30.3156
+    },
+    {
+      "model": "LightGBM (leaves=63)",
+      "family": "Gradient Boosting",
+      "cv_rmsle_mean": 0.3978,
+      "cv_rmsle_std": 0.0054,
+      "train_time_sec": 5.694,
+      "rmse": 87.4516,
+      "mae": 45.3667,
+      "r2": 0.4388,
+      "rmsle": 0.3953,
+      "mape": 30.1746
+    },
+    {
+      "model": "Boosting Ensemble",
+      "family": "Topluluk (Ensemble)",
+      "cv_rmsle_mean": null,
+      "cv_rmsle_std": null,
+      "train_time_sec": null,
+      "rmse": 87.5111,
+      "mae": 45.2447,
+      "r2": 0.4381,
+      "rmsle": 0.3938,
+      "mape": 30.0366
+    }
+  ],
+  "tuning_logs": {
+    "Ridge": [
+      {
+        "param": "alpha=0.1",
+        "value": 0.1,
+        "cv_rmsle": 0.4343,
+        "cv_std": 0.0057
+      },
+      {
+        "param": "alpha=1.0",
+        "value": 1.0,
+        "cv_rmsle": 0.4341,
+        "cv_std": 0.0057
+      },
+      {
+        "param": "alpha=10.0",
+        "value": 10.0,
+        "cv_rmsle": 0.434,
+        "cv_std": 0.0059
+      },
+      {
+        "param": "alpha=50.0",
+        "value": 50.0,
+        "cv_rmsle": 0.435,
+        "cv_std": 0.0061
+      },
+      {
+        "param": "alpha=100.0",
+        "value": 100.0,
+        "cv_rmsle": 0.4361,
+        "cv_std": 0.0062
+      }
+    ],
+    "kNN": [
+      {
+        "param": "k=5",
+        "value": 5,
+        "cv_rmsle": 0.4673,
+        "cv_std": 0.0067
+      },
+      {
+        "param": "k=15",
+        "value": 15,
+        "cv_rmsle": 0.4507,
+        "cv_std": 0.0077
+      },
+      {
+        "param": "k=30",
+        "value": 30,
+        "cv_rmsle": 0.4525,
+        "cv_std": 0.0074
+      },
+      {
+        "param": "k=50",
+        "value": 50,
+        "cv_rmsle": 0.4565,
+        "cv_std": 0.0072
+      }
+    ],
+    "LightGBM": [
+      {
+        "param": "num_leaves=15",
+        "value": 15,
+        "cv_rmsle": 0.4014,
+        "cv_std": 0.0061
+      },
+      {
+        "param": "num_leaves=31",
+        "value": 31,
+        "cv_rmsle": 0.3985,
+        "cv_std": 0.0059
+      },
+      {
+        "param": "num_leaves=63",
+        "value": 63,
+        "cv_rmsle": 0.3978,
+        "cv_std": 0.0054
+      },
+      {
+        "param": "num_leaves=127",
+        "value": 127,
+        "cv_rmsle": 0.399,
+        "cv_std": 0.0055
+      }
+    ]
+  },
+  "error_analysis": {
+    "by_bucket": [
+      {
+        "price_bucket": "$1-$75 (Ekonomik)",
+        "count": 2997,
+        "mean_actual": 55.153153153153156,
+        "mean_pred": 68.131007674341,
+        "mae": 16.849879879879882,
+        "bias": 12.977854521187854
+      },
+      {
+        "price_bucket": "$76-$150 (Orta)",
+        "count": 3743,
+        "mean_actual": 111.31712530056105,
+        "mean_pred": 123.11555703980765,
+        "mae": 31.185858936681807,
+        "bias": 11.798431739246594
+      },
+      {
+        "price_bucket": "$151-$300 (Üst)",
+        "count": 2348,
+        "mean_actual": 212.78407155025553,
+        "mean_pred": 185.8244804088586,
+        "mae": 51.03102214650767,
+        "bias": -26.959591141396935
+      },
+      {
+        "price_bucket": "$301-$1000 (Lüks)",
+        "count": 641,
+        "mean_actual": 473.4789391575663,
+        "mean_pred": 238.4560686427457,
+        "mae": 238.90399375975036,
+        "bias": -235.0228705148206
+      }
+    ],
+    "by_borough": [
+      {
+        "neighbourhood_group": "Staten Island",
+        "count": 74,
+        "mean_actual": 115.54054054054055,
+        "mae": 56.29351351351352,
+        "rmse": 131.3682823622613
+      },
+      {
+        "neighbourhood_group": "Manhattan",
+        "count": 4298,
+        "mean_actual": 179.55839925546766,
+        "mae": 55.833289902280136,
+        "rmse": 100.94350787533469
+      },
+      {
+        "neighbourhood_group": "Brooklyn",
+        "count": 4008,
+        "mean_actual": 119.90868263473054,
+        "mae": 38.82478542914171,
+        "rmse": 78.64169681945269
+      },
+      {
+        "neighbourhood_group": "Bronx",
+        "count": 218,
+        "mean_actual": 85.13761467889908,
+        "mae": 31.46270642201835,
+        "rmse": 69.52906103192859
+      },
+      {
+        "neighbourhood_group": "Queens",
+        "count": 1131,
+        "mean_actual": 93.39080459770115,
+        "mae": 29.69076038903625,
+        "rmse": 56.366341118190086
+      }
+    ],
+    "by_room": [
+      {
+        "room_type": "Entire home/apt",
+        "count": 5071,
+        "mean_actual": 196.40485111417865,
+        "mae": 64.42864918162098,
+        "rmse": 111.65435632033628
+      },
+      {
+        "room_type": "Private room",
+        "count": 4448,
+        "mean_actual": 84.44401978417267,
+        "mae": 24.47259892086331,
+        "rmse": 49.408237829107996
+      },
+      {
+        "room_type": "Shared room",
+        "count": 210,
+        "mean_actual": 64.26190476190476,
+        "mae": 21.97266666666667,
+        "rmse": 45.23833561840897
+      }
+    ],
+    "worst_underpredicted": [
+      {
+        "name": "Brooklyn townhouse for filming",
+        "neighbourhood_group": "Brooklyn",
+        "neighbourhood": "Bushwick",
+        "room_type": "Entire home/apt",
+        "price": 1000,
+        "predicted": 115.85,
+        "error": -884.15,
+        "number_of_reviews": 0,
+        "minimum_nights": 2
+      },
+      {
+        "name": "Clinton Hill Flat",
+        "neighbourhood_group": "Brooklyn",
+        "neighbourhood": "Clinton Hill",
+        "room_type": "Entire home/apt",
+        "price": 999,
+        "predicted": 154.0,
+        "error": -845.0,
+        "number_of_reviews": 141,
+        "minimum_nights": 2
+      },
+      {
+        "name": "SuperBowl Weekend Rental! 3 BR/1ba",
+        "neighbourhood_group": "Manhattan",
+        "neighbourhood": "Upper East Side",
+        "room_type": "Entire home/apt",
+        "price": 1000,
+        "predicted": 184.64,
+        "error": -815.36,
+        "number_of_reviews": 0,
+        "minimum_nights": 1
+      },
+      {
+        "name": "Victorian with Stunning Views of NYC Harbor",
+        "neighbourhood_group": "Staten Island",
+        "neighbourhood": "St. George",
+        "room_type": "Entire home/apt",
+        "price": 1000,
+        "predicted": 195.91,
+        "error": -804.09,
+        "number_of_reviews": 0,
+        "minimum_nights": 1
+      },
+      {
+        "name": "Sunny Ditmas Park Carriage House (Events Listing)",
+        "neighbourhood_group": "Brooklyn",
+        "neighbourhood": "Flatbush",
+        "room_type": "Entire home/apt",
+        "price": 1000,
+        "predicted": 216.28,
+        "error": -783.72,
+        "number_of_reviews": 1,
+        "minimum_nights": 1
+      }
+    ],
+    "worst_overpredicted": [
+      {
+        "name": "Steps to Central Park",
+        "neighbourhood_group": "Manhattan",
+        "neighbourhood": "Midtown",
+        "room_type": "Private room",
+        "price": 100,
+        "predicted": 463.52,
+        "error": 363.52,
+        "number_of_reviews": 0,
+        "minimum_nights": 1
+      },
+      {
+        "name": "GREENWICH Village Noho Luxury RooftopJuly4Th view",
+        "neighbourhood_group": "Manhattan",
+        "neighbourhood": "East Village",
+        "room_type": "Entire home/apt",
+        "price": 125,
+        "predicted": 355.12,
+        "error": 230.12,
+        "number_of_reviews": 1,
+        "minimum_nights": 2
+      },
+      {
+        "name": "The duplex of city center",
+        "neighbourhood_group": "Queens",
+        "neighbourhood": "Flushing",
+        "room_type": "Entire home/apt",
+        "price": 15,
+        "predicted": 231.79,
+        "error": 216.79,
+        "number_of_reviews": 0,
+        "minimum_nights": 2
+      },
+      {
+        "name": "Spacious  2 bed Loft apartment Bedford L",
+        "neighbourhood_group": "Brooklyn",
+        "neighbourhood": "Williamsburg",
+        "room_type": "Entire home/apt",
+        "price": 110,
+        "predicted": 325.98,
+        "error": 215.98000000000002,
+        "number_of_reviews": 0,
+        "minimum_nights": 4
+      },
+      {
+        "name": "The Raccoon Artist Studio in Williamsburg New York",
+        "neighbourhood_group": "Brooklyn",
+        "neighbourhood": "Williamsburg",
+        "room_type": "Entire home/apt",
+        "price": 120,
+        "predicted": 330.85,
+        "error": 210.85000000000002,
+        "number_of_reviews": 0,
+        "minimum_nights": 1
+      }
+    ]
+  }
+}
