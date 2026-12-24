@@ -278,7 +278,8 @@ def build_pdf_report() -> Path:
   <h1>New York City Airbnb İlanlarında Çoklu Algoritma Aileleriyle Fiyat ve Doluluk Tahmini</h1>
   <div class="author-info">
     <strong>Ayşenur Candan</strong> &nbsp;&middot;&nbsp; Aralık 2026<br/>
-    Veri Seti: Kaggle — New York City Airbnb Open Data (48.895 satır, 16 öznitelik)
+    Veri Seti: Kaggle — New York City Airbnb Open Data (48.895 satır, 16 öznitelik)<br/>
+    Canlı Arayüz: <a href="https://aysenur-airbnb-boosting-benchmark.streamlit.app/" style="color:#6B1D2F;">https://aysenur-airbnb-boosting-benchmark.streamlit.app/</a>
   </div>
 </div>
 
@@ -438,7 +439,7 @@ def build_pdf_report() -> Path:
 
 <h2>7. Sonuç ve Kaynakça</h2>
 <p>
-  Bu çalışmada 48.895 satırlık NYC Airbnb veri seti üzerinde sıfır veri sızıntısı prensibiyle bir referans model ve beş farklı algoritma ailesi 5-katlı çapraz doğrulama ile karşılaştırılmıştır. Bulgular, mekânsal ve yüksek kardinaliteli kategorik tablosal verilerde Gradient Boosting ailesinin diğer ailelerden belirgin biçimde üstün olduğunu ve üç boosting modelinin ortalamasıyla elde edilen topluluk modelinin en dengeli genelleme başarısını (RMSE: ${ens_row['rmse']:.2f}, MAE: ${ens_row['mae']:.2f}, RMSLE: {ens_row['rmsle']:.4f}) sunduğunu göstermektedir. Geliştirilen modeller canlı tahmin ve keşif yapılabilen Streamlit web arayüzüne (<code>app.py</code>) entegre edilmiştir.
+  Bu çalışmada 48.895 satırlık NYC Airbnb veri seti üzerinde sıfır veri sızıntısı prensibiyle bir referans model ve beş farklı algoritma ailesi 5-katlı çapraz doğrulama ile karşılaştırılmıştır. Bulgular, mekânsal ve yüksek kardinaliteli kategorik tablosal verilerde Gradient Boosting ailesinin diğer ailelerden belirgin biçimde üstün olduğunu ve üç boosting modelinin ortalamasıyla elde edilen topluluk modelinin en dengeli genelleme başarısını (RMSE: ${ens_row['rmse']:.2f}, MAE: ${ens_row['mae']:.2f}, RMSLE: {ens_row['rmsle']:.4f}) sunduğunu göstermektedir. Geliştirilen modeller ve tüm analizler canlı olarak yayına alınan Streamlit web arayüzüne (<a href="https://aysenur-airbnb-boosting-benchmark.streamlit.app/" style="color:#6B1D2F;">https://aysenur-airbnb-boosting-benchmark.streamlit.app/</a>) entegre edilmiştir.
 </p>
 
 <h3>Kaynakça</h3>

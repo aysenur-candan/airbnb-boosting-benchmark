@@ -2,6 +2,9 @@
 
 **Veri Madenciliğine Giriş — Dönem Projesi**
 
+- **Canlı Web Arayüzü (Deploy):** https://aysenur-airbnb-boosting-benchmark.streamlit.app/
+- **GitHub Deposu:** https://github.com/aysenur-candan/airbnb-boosting-benchmark
+
 Bu projede **New York City Airbnb Open Data** (`AB_NYC_2019.csv`, 48.895 satır, 16 sütun) veri seti kullanılarak ilanların gecelik fiyatı (`price`) ve yıllık müsaitlik süresi (`availability_365`) tahmin edilmektedir. Çalışmada bir referans (baseline) model ile birlikte 5 farklı algoritma ailesi (Doğrusal, Mesafe Tabanlı, Yapay Sinir Ağı, Bagging ve Gradient Boosting) 5-katlı çapraz doğrulama ile karşılaştırılmış, hata analizi yapılmış ve sonuçlar Streamlit arayüzüne aktarılmıştır.
 
 ## Veri Seti
